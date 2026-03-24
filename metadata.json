@@ -1,0 +1,5 @@
+{
+  "name": "Terminal Portfolio",
+  "description": "An interactive terminal-style developer portfolio with a Catppuccin theme.",
+  "requestFramePermissions": []
+}
