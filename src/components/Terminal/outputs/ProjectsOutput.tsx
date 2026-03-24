@@ -11,7 +11,7 @@ export const ProjectsOutput: React.FC<ProjectsOutputProps> = ({ projects }) => {
 
   return (
     <>
-      <div className="pl-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm max-w-5xl">
+      <div className="pl-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-base max-w-5xl">
         {projects.map((project) => (
           <div
             key={project.name}
@@ -22,7 +22,7 @@ export const ProjectsOutput: React.FC<ProjectsOutputProps> = ({ projects }) => {
             <span className="text-text group-hover:underline decoration-current underline-offset-4">
               {project.name}
             </span>
-            <span className="text-overlay0 ml-auto text-xs font-mono">{project.perm}</span>
+            <span className="text-overlay0 ml-auto text-sm font-mono">{project.perm}</span>
           </div>
         ))}
       </div>

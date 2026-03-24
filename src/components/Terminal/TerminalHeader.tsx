@@ -5,13 +5,13 @@ import { USER_CONFIG } from '@/src/config/userConfig';
 export const TerminalHeader: React.FC = () => {
   const handleClose = () => {
     if (window.confirm("Do you want to exit the portfolio?")) {
-      window.location.href = "about:blank";
+      window.close();
     }
   };
 
   return (
     <div className="bg-mantle/80 backdrop-blur-md px-4 py-2 flex items-center border-b border-surface0/50 shrink-0">
-      <div className="flex-1 text-center text-overlay1 text-xs font-bold tracking-wide select-none">
+      <div className="flex-1 text-center text-overlay1 text-sm font-bold tracking-wide select-none">
         {USER_CONFIG.username}@{USER_CONFIG.hostname}: ~
       </div>
       <button 

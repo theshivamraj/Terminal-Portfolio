@@ -41,21 +41,33 @@ export const USER_CONFIG = {
     icon: <Folder className="text-sapphire w-4 h-4 mr-2" />,
     perm: '-rwxr-xr-x',
     description: 'Interactive visualizer for BFS, DFS, Dijkstra & A* with real-time animations built using React + TypeScript.',
-    details: "A web application that visualizes pathfinding algorithms like Dijkstra's, A*, BFS, and DFS. Features include real-time animations, custom grid sizes, and obstacle placement. Built with React and TypeScript."
+    details: "A web application that visualizes pathfinding algorithms like Dijkstra's, A*, BFS, and DFS. Features include real-time animations, custom grid sizes, and obstacle placement. Built with React and TypeScript.",
+    coverImage: 'https://via.placeholder.com/800x400?text=Pathfinder+Visualizer',
+    liveLink: 'https://pathfinder-visualizer.example.com',
+    githubLink: 'https://github.com/Shivamraj2006/pathfinder-visualizer',
+    techUsed: ['React', 'TypeScript', 'Tailwind CSS', 'Vite']
   },
   {
     name: 'classroom-connect',
     icon: <Folder className="text-mauve w-4 h-4 mr-2" />,
     perm: '-rwxr-xr-x',
     description: 'Role-based event & room booking system using Flutter, Node.js, Express & MongoDB with real-time availability.',
-    details: "A comprehensive platform for managing classroom bookings and events. Includes role-based access control (Admin/Student), real-time notifications, and a mobile app built with Flutter. Backend powered by Node.js and MongoDB."
+    details: "A comprehensive platform for managing classroom bookings and events. Includes role-based access control (Admin/Student), real-time notifications, and a mobile app built with Flutter. Backend powered by Node.js and MongoDB.",
+    coverImage: 'https://via.placeholder.com/800x400?text=Classroom+Connect',
+    liveLink: 'https://classroom-connect.example.com',
+    githubLink: 'https://github.com/Shivamraj2006/classroom-connect',
+    techUsed: ['Flutter', 'Node.js', 'Express', 'MongoDB', 'Firebase']
   },
   {
     name: 'git-clone',
     icon: <TerminalIcon className="text-green w-4 h-4 mr-2" />,
     perm: '-rwxr--r--',
     description: 'Lightweight Git-like VCS built in C++ supporting commit, branch, diff, merge using SHA-1 & zlib compression.',
-    details: "A miniature version of Git implemented in C++. Supports core version control features like init, add, commit, branch, and merge. Uses SHA-1 for hashing and zlib for data compression."
+    details: "A miniature version of Git implemented in C++. Supports core version control features like init, add, commit, branch, and merge. Uses SHA-1 for hashing and zlib for data compression.",
+    coverImage: 'https://via.placeholder.com/800x400?text=Git+Clone',
+    liveLink: 'https://github.com/Shivamraj2006/git-clone',
+    githubLink: 'https://github.com/Shivamraj2006/git-clone',
+    techUsed: ['C++', 'SHA-1', 'Zlib', 'Git Internals']
   },
 ],
   // Detailed links for the home view
@@ -76,6 +88,7 @@ export const USER_CONFIG = {
 
   nowListening: {
     track: "Shape of You",
-    artist: "Ed Sheeran"
+    artist: "Ed Sheeran",
+    audioSrc: "/dist/assets/Edd_Sheeran_-_Shape_Of_You.mp3" 
   }
 };

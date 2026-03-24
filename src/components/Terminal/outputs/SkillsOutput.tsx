@@ -10,7 +10,7 @@ export const SkillsOutput: React.FC<SkillsOutputProps> = ({ skills }) => (
     {skills.map((skill) => (
       <span
         key={skill.name}
-        className={`bg-surface0/50 ${skill.color} px-3 py-1 rounded text-sm font-medium border border-surface1/50 hover:border-current transition-colors cursor-default`}
+        className={`bg-surface0/50 ${skill.color} px-3 py-1 rounded text-base font-medium border border-surface1/50 hover:border-current transition-colors cursor-default`}
       >
         {skill.name}
       </span>

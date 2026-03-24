@@ -3,6 +3,7 @@ import { Command, CommandContext } from '@/src/types/terminal';
 import { AboutOutput } from '@/src/components/Terminal/outputs/AboutOutput';
 import { SkillsOutput } from '@/src/components/Terminal/outputs/SkillsOutput';
 import { ProjectsOutput } from '@/src/components/Terminal/outputs/ProjectsOutput';
+import { ProjectDetailsOutput } from '@/src/components/Terminal/outputs/ProjectDetailsOutput';
 import { HelpOutput } from '@/src/components/Terminal/outputs/HelpOutput';
 import { ContactOutput } from '@/src/components/Terminal/outputs/ContactOutput';
 import { USER_CONFIG } from '@/src/config/userConfig';
@@ -36,7 +37,7 @@ export const COMMANDS: Record<string, Command> = {
               <span className="text-text">about.txt</span>
               <span className="text-text">contact.txt</span>
             </div>
-            <div className="text-overlay2 text-xs italic">Tip: Try 'cd projects' to enter the directory.</div>
+            <div className="text-overlay2 text-sm italic">Tip: Try 'cd projects' to enter the directory.</div>
           </div>
         );
       }
@@ -102,7 +103,7 @@ export const COMMANDS: Record<string, Command> = {
       if (project && context.currentPath === '~/projects') {
         return (
           <div className="pl-6 text-text max-w-2xl space-y-4">
-            <div className="flex items-center gap-2 text-blue font-bold text-lg">
+            <div className="flex items-center gap-2 text-blue font-bold text-xl">
               {project.icon}
               {project.name}
             </div>
@@ -114,6 +115,28 @@ export const COMMANDS: Record<string, Command> = {
       }
 
       return <div className="pl-6 text-red">cat: {target}: No such file</div>;
+    }
+  },
+  open: {
+    name: 'open',
+    description: 'Open a project to view details',
+    execute: (args) => {
+      const projectName = args[0];
+      if (!projectName) {
+        return <div className="pl-6 text-red">open: missing project name</div>;
+      }
+
+      const project = USER_CONFIG.projects.find(p => p.name === projectName);
+      if (!project) {
+        return (
+          <div className="pl-6 text-red">
+            open: project '{projectName}' not found
+            <div className="text-overlay2 text-sm mt-2">Available projects: {USER_CONFIG.projects.map(p => p.name).join(', ')}</div>
+          </div>
+        );
+      }
+
+      return <ProjectDetailsOutput project={project} />;
     }
   },
   contact: {
