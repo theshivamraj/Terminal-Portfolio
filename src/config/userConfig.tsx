@@ -85,7 +85,7 @@ export const USER_CONFIG: UserConfig = {
       name: 'GitHub',
       icon: <Github className="w-4 h-4" />,
       label: 'github/shivamraj2006',
-      url: 'https://github.com/Shivamraj2006',
+      url: 'https://github.com/theshivamraj',
       color: 'text-text',
     },
     {
@@ -99,7 +99,7 @@ export const USER_CONFIG: UserConfig = {
       name: 'Instagram',
       icon: <Instagram className="w-4 h-4" />,
       label: 'instagram/the_shivam__raj',
-      url: 'https://instagram.com/the_shivam__raj',
+      url: 'https://instagram.com/not_shivamraj',
       color: 'text-text',
     },
   ],
@@ -108,7 +108,7 @@ export const USER_CONFIG: UserConfig = {
     {
       name: 'GitHub',
       icon: <Github className="w-4 h-4 mr-2" />,
-      url: 'https://github.com/Shivamraj2006',
+      url: 'https://github.com/theshivamraj',
       color: 'text-lavender',
     },
     {
@@ -126,8 +126,8 @@ export const USER_CONFIG: UserConfig = {
   ],
 
   nowListening: {
-    track: 'Shape of You',
-    artist: 'Ed Sheeran',
-    audioSrc: '/assets/Edd_Sheeran_-_Shape_Of_You.mp3',
+    track: 'death bed (coffee for your head)',
+    artist: 'Powfu',
+    audioSrc: '/Powfu - death bed (coffee for your head).mp3',
   },
 };
