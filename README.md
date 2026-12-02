@@ -4,13 +4,16 @@ An interactive, terminal-style developer portfolio built with **React 19**, **Ty
 
 <!-- =========================================================
      LIVE DEPLOY & PREVIEW
-     Replace the URL and image path below once deployed.
+     Replace the live demo URL below with your deployed link.
      ========================================================= -->
 
 **Live Demo:** [https://your-live-deploy-url.com](https://your-live-deploy-url.com)
 
-![Terminal Portfolio Preview](./public/preview.png)
-<!-- Tip: Place your screenshot or GIF in `public/preview.png` (or paste a hosted image URL above). -->
+### Preview
+
+![Terminal Portfolio Home](./docs/screenshots/home.jpg)
+
+![Terminal Portfolio Commands](./docs/screenshots/commands.jpg)
 
 ---
 
@@ -20,6 +23,7 @@ Instead of a traditional static portfolio, I built an interactive command-line i
 
 - **Custom Terminal Engine (`src/hooks/useTerminal.ts`)**:
   - Parses user input, executes commands against a central registry, and appends typed `CommandResult` entries with unique IDs.
+  - Supports **Tab autocomplete** (`getAutocompleteSuggestion`) for command names, directories (`cd`, `ls`), files (`cat`), and project names (`open`), plus longest-common-prefix completion.
   - Supports command history navigation with `ArrowUp` / `ArrowDown` (deduplicating consecutive identical commands) and automatic scroll-to-bottom on new output.
   - Tracks virtual working directory state (`~` and `~/projects`).
 - **Command Registry & Virtual Filesystem (`src/config/commands.tsx`)**:
@@ -29,12 +33,12 @@ Instead of a traditional static portfolio, I built an interactive command-line i
   - `TerminalHeader`: Displays the live `username@hostname: currentPath` status bar and exit action.
   - `TerminalHistory`: Renders command prompts and animated outputs using `motion/react`.
   - `TerminalPrompt`: Custom prompt with a blinking block cursor and keyboard handling.
-  - `HomeOutput`: Features a neon-styled ASCII name banner, quick links (Resume, GitHub, LinkedIn, Instagram), and a floating **Now Listening** audio widget with play/pause and mute controls.
+  - `HomeOutput`: Features a neon-styled ASCII name banner, quick links (Resume, GitHub, LinkedIn, Instagram), and a **collapsible** floating **Now Listening** audio widget (playing *Powfu - death bed (coffee for your head)*) with play/pause and mute controls that preserve playback state when collapsed.
   - `ProjectsOutput` & `ProjectModal`: Clickable project grid that opens an accessible modal (`Escape` key support, backdrop close, `role="dialog"`) alongside CLI-based inspection via `open <project>` and `cat <project>`.
 - **Typed Configuration (`src/config/userConfig.tsx`, `src/types/terminal.ts`)**:
   - Centralized personal details, skills, projects, links, and audio metadata behind strict TypeScript interfaces (`UserConfig`, `Project`, `Skill`, `Command`).
-- **Catppuccin Mocha Theme (`src/index.css`)**:
-  - Configured Catppuccin Mocha color tokens with Tailwind CSS v4 `@theme` and `JetBrains Mono` typography.
+- **Catppuccin Mocha Theme & Local Assets (`src/index.css`, `public/`)**:
+  - Configured Catppuccin Mocha color tokens with Tailwind CSS v4 `@theme`, `JetBrains Mono` typography, and a local starry-night background wallpaper (`public/bg.jpg`).
 
 ---
 
