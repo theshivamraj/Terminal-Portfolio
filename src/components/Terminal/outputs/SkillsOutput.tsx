@@ -1,5 +1,5 @@
 import React from 'react';
-import { Skill } from '@/src/types/terminal';
+import { Skill } from '@/types/terminal';
 
 interface SkillsOutputProps {
   skills: Skill[];

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Project } from '@/src/types/terminal';
+import { Project } from '@/types/terminal';
 import { ProjectModal } from './ProjectModal';
 
 interface ProjectsOutputProps {

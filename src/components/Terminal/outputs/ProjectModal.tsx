@@ -1,7 +1,6 @@
-import React from "react";
-import { X, ExternalLink, Github } from "lucide-react";
-import { Project } from "@/src/types/terminal";
-
+import React, { useEffect } from 'react';
+import { X, ExternalLink, Github } from 'lucide-react';
+import { Project } from '@/types/terminal';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -14,37 +13,43 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen || !project) return null;
-
-  const handleBackdropClick = () => {
-    onClose();
-  };
-
-  const handleModalClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-  };
-
-  const handleClose = () => {
-    onClose();
-    // window.close();
-  };
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/60 z-40 transition-opacity"
-        onClick={handleBackdropClick}
+      <div
+        className="fixed inset-0 bg-black/60 z-40 transition-opacity"
+        onClick={onClose}
         role="presentation"
       />
       <div className="fixed inset-0 flex items-center justify-center z-50 p-4 pointer-events-none">
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
           className="bg-base/95 border border-surface2 rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto pointer-events-auto"
-          onClick={handleModalClick}
+          onClick={(e) => e.stopPropagation()}
         >
           <div className="sticky top-0 bg-base border-b border-surface2 flex items-center justify-between p-4">
-            <h2 className="text-xl font-bold text-text">{project.name}</h2>
+            <h2 id="project-modal-title" className="text-xl font-bold text-text">
+              {project.name}
+            </h2>
             <button
-              onClick={handleClose}
-              className="text-overlay1 hover:text-text transition-colors"
+              onClick={onClose}
+              className="text-overlay1 hover:text-text transition-colors cursor-pointer"
               type="button"
               aria-label="Close modal"
             >

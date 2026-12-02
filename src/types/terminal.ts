@@ -1,6 +1,7 @@
 import React from 'react';
 
 export type CommandResult = {
+  id: string;
   type: 'text' | 'component';
   content: React.ReactNode;
   command: string;
@@ -23,6 +24,42 @@ export type Project = {
   githubLink?: string;
   techUsed?: string[];
 };
+
+export type UserLink = {
+  name: string;
+  icon: React.ReactNode;
+  label: string;
+  url: string;
+  color: string;
+};
+
+export type SocialLink = {
+  name: string;
+  icon: React.ReactNode;
+  url: string;
+  color: string;
+};
+
+export interface UserConfig {
+  username: string;
+  hostname: string;
+  name: string;
+  fullName: string;
+  asciiName: string;
+  welcomeMessage: string;
+  about: {
+    paragraphs: string[];
+  };
+  skills: Skill[];
+  projects: Project[];
+  links: UserLink[];
+  socials: SocialLink[];
+  nowListening: {
+    track: string;
+    artist: string;
+    audioSrc: string;
+  };
+}
 
 export interface CommandContext {
   clearHistory: () => void;

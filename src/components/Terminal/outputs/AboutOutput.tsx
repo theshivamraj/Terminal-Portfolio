@@ -1,5 +1,5 @@
 import React from 'react';
-import { USER_CONFIG } from '@/src/config/userConfig';
+import { USER_CONFIG } from '@/config/userConfig';
 
 export const AboutOutput: React.FC = () => (
   <div className="pl-6 text-text leading-relaxed max-w-4xl">

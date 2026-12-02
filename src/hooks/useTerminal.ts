@@ -1,12 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { CommandResult, CommandContext } from '@/src/types/terminal';
+import { CommandResult, CommandContext } from '@/types/terminal';
 
 interface UseTerminalProps {
   onExecute: (command: string, args: string[], context: CommandContext) => React.ReactNode | void;
+  onAutocomplete?: (input: string, currentPath: string) => string | null;
   initialHistory?: CommandResult[];
 }
 
-export const useTerminal = ({ onExecute, initialHistory = [] }: UseTerminalProps) => {
+const createResultId = () =>
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+
+export const useTerminal = ({
+  onExecute,
+  onAutocomplete,
+  initialHistory = [],
+}: UseTerminalProps) => {
   const [history, setHistory] = useState<CommandResult[]>(initialHistory);
   const [inputValue, setInputValue] = useState('');
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -29,37 +39,55 @@ export const useTerminal = ({ onExecute, initialHistory = [] }: UseTerminalProps
     setHistory([]);
   }, []);
 
-  const executeCommand = useCallback((input: string) => {
-    const trimmedInput = input.trim();
-    if (!trimmedInput) return;
+  const executeCommand = useCallback(
+    (input: string) => {
+      const trimmedInput = input.trim();
+      if (!trimmedInput) return;
 
-    setCommandHistory(prev => [input, ...prev]);
-    setHistoryIndex(-1);
+      setCommandHistory((prev) =>
+        prev[0] === trimmedInput ? prev : [trimmedInput, ...prev]
+      );
+      setHistoryIndex(-1);
 
-    // Basic parser: split by space, but handle quotes later if needed
-    const parts = trimmedInput.split(/\s+/);
-    const commandName = parts[0].toLowerCase();
-    const args = parts.slice(1);
+      const [rawCommand, ...args] = trimmedInput.split(/\s+/);
+      const commandName = rawCommand.toLowerCase();
 
-    const context: CommandContext = {
-      clearHistory,
-      setInputValue,
-      currentPath,
-      setCurrentPath,
-    };
+      const context: CommandContext = {
+        clearHistory,
+        setInputValue,
+        currentPath,
+        setCurrentPath,
+      };
 
-    const result = onExecute(commandName, args, context);
-    
-    if (result !== undefined) {
-      setHistory(prev => [...prev, { type: 'component', content: result, command: input, path: currentPath }]);
-    }
-    
-    setInputValue('');
-  }, [onExecute, clearHistory, currentPath]);
+      const result = onExecute(commandName, args, context);
+
+      if (result !== undefined) {
+        setHistory((prev) => [
+          ...prev,
+          {
+            id: createResultId(),
+            type: 'component',
+            content: result,
+            command: trimmedInput,
+            path: currentPath,
+          },
+        ]);
+      }
+
+      setInputValue('');
+    },
+    [onExecute, clearHistory, currentPath]
+  );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
       executeCommand(inputValue);
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+      const suggestion = onAutocomplete?.(inputValue, currentPath);
+      if (suggestion !== null && suggestion !== undefined) {
+        setInputValue(suggestion);
+      }
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       if (historyIndex < commandHistory.length - 1) {
@@ -90,6 +118,6 @@ export const useTerminal = ({ onExecute, initialHistory = [] }: UseTerminalProps
     clearHistory,
     executeCommand,
     currentPath,
-    setCurrentPath
+    setCurrentPath,
   };
 };

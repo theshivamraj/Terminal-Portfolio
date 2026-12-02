@@ -1,5 +1,5 @@
 import React from 'react';
-import { Command } from '@/src/types/terminal';
+import { Command } from '@/types/terminal';
 
 interface HelpOutputProps {
   commands: Record<string, Command>;

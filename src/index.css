@@ -35,7 +35,7 @@
 @layer base {
   body {
     @apply bg-crust text-text font-mono min-h-screen;
-    background-image: linear-gradient(rgba(17, 17, 27, 0.1), rgba(17, 17, 27, 0.1)), url('https://picsum.photos/seed/terminal-bg/1920/1080?grayscale');
+    background-image: linear-gradient(rgba(17, 17, 27, 0.1), rgba(17, 17, 27, 0.1)), url('/bg.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;

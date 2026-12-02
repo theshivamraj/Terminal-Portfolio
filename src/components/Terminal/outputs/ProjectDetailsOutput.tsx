@@ -1,6 +1,6 @@
 import React from 'react';
 import { ExternalLink, Github } from 'lucide-react';
-import { Project } from '@/src/types/terminal';
+import { Project } from '@/types/terminal';
 
 interface ProjectDetailsOutputProps {
   project: Project;
